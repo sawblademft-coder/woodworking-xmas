@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>木工產品圖庫</title>
+  <link rel="icon" type="image/svg+xml" href="./brand/favicon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="./brand/favicon-192.png">
+  <link rel="apple-touch-icon" href="./brand/apple-touch-icon.png">
+  <link rel="stylesheet" href="./styles.css?v=20261205c">
+</head>
+<body>
+  <!-- 進站密碼驗證 -->
+  <div class="auth-backdrop" id="authGate">
+    <form class="auth-card" id="authForm">
+      <div class="brand-lockup auth-brand">
+        <svg class="brand-mark" viewBox="0 0 512 512" width="42" height="42" role="img" aria-label="木工產品">
+          <rect width="512" height="512" rx="112" fill="#1b2230"/>
+          <circle cx="256" cy="256" r="196" fill="#f2dcb6"/>
+          <circle cx="256" cy="256" r="158" fill="none" stroke="#bf8a3e" stroke-width="8" opacity="0.95"/>
+          <circle cx="256" cy="256" r="110" fill="none" stroke="#bf8a3e" stroke-width="8" opacity="0.85"/>
+          <circle cx="256" cy="256" r="62" fill="none" stroke="#bf8a3e" stroke-width="8" opacity="0.72"/>
+          <circle cx="256" cy="256" r="20" fill="none" stroke="#bf8a3e" stroke-width="8" opacity="0.6"/>
+          <circle cx="256" cy="256" r="196" fill="none" stroke="#8a5a2b" stroke-width="20"/>
+          <circle cx="256" cy="256" r="16" fill="#8a5a2b"/>
+          <path d="M 256 256 L 436.42 179.42 A 196 196 0 0 1 436.42 332.58 Z" fill="#1b2230"/>
+          <path d="M 436.42 179.42 L 256 256 L 436.42 332.58" fill="none" stroke="#e8b469" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <h1>木工產品圖庫</h1>
+          <div class="auth-sub">請輸入瀏覽密碼以進入圖庫</div>
+        </div>
+      </div>
+      <input type="password" id="authInput" placeholder="請輸入密碼" autocomplete="off" autofocus>
+      <div class="auth-error" id="authError" hidden>密碼錯誤，請重新輸入</div>
+      <button type="submit" class="btn btn-primary auth-submit">進入圖庫</button>
+    </form>
+  </div>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-lockup">
+          <svg class="brand-mark" viewBox="0 0 512 512" width="38" height="38" role="img" aria-label="木工產品">
+            <rect width="512" height="512" rx="112" fill="#1b2230"/>
+            <circle cx="256" cy="256" r="196" fill="#f2dcb6"/>
+            <circle cx="256" cy="256" r="158" fill="none" stroke="#bf8a3e" stroke-width="8" opacity="0.95"/>
+            <circle cx="256" cy="256" r="110" fill="none" stroke="#bf8a3e" stroke-width="8" opacity="0.85"/>
+            <circle cx="256" cy="256" r="62" fill="none" stroke="#bf8a3e" stroke-width="8" opacity="0.72"/>
+            <circle cx="256" cy="256" r="20" fill="none" stroke="#bf8a3e" stroke-width="8" opacity="0.6"/>
+            <circle cx="256" cy="256" r="196" fill="none" stroke="#8a5a2b" stroke-width="20"/>
+            <circle cx="256" cy="256" r="16" fill="#8a5a2b"/>
+            <path d="M 256 256 L 436.42 179.42 A 196 196 0 0 1 436.42 332.58 Z" fill="#1b2230"/>
+            <path d="M 436.42 179.42 L 256 256 L 436.42 332.58" fill="none" stroke="#e8b469" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+          </svg>
+          <h1>木工產品圖庫</h1>
+        </div>
+        <div class="stats-line" id="statsLine">載入中...</div>
+      </div>
+
+      <div class="category-search-wrap">
+        <input type="text" id="catSearch" placeholder="篩選分類資料夾..." autocomplete="off">
+      </div>
+
+      <nav class="category-list" id="categoryList"></nav>
+    </aside>
+
+    <main class="main-area">
+      <header class="toolbar">
+        <div class="toolbar-left">
+          <div class="search-box">
+            <input type="text" id="searchInput" placeholder="搜尋檔名或資料夾關鍵字..." autocomplete="off">
+            <button id="clearSearchBtn" class="icon-clear" title="清除搜尋" hidden>&times;</button>
+          </div>
+          <div class="size-switcher" id="sizeSwitcher" title="圖示大小">
+            <button class="size-btn" data-size="120">中圖示</button>
+            <button class="size-btn active" data-size="160">大圖示</button>
+            <button class="size-btn" data-size="220">超大</button>
+          </div>
+        </div>
+
+        <div class="toolbar-right">
+          <button class="btn btn-ghost" id="selectAllBtn">全選目前顯示</button>
+          <button class="btn btn-ghost" id="clearSelBtn" disabled>清除勾選</button>
+          <div class="divider"></div>
+          <span class="total-badge" id="totalBadge">已選 <strong>0</strong> 款 ｜ 總數量 <strong id="totalQty">0</strong></span>
+          <button class="btn btn-primary" id="orderBtn" disabled>
+            下一步：填寫資料 (<span id="selectedCount">0</span>)
+          </button>
+        </div>
+      </header>
+
+      <div class="subbar">
+        <div class="breadcrumb" id="breadcrumb">全部資料夾</div>
+        <div class="subbar-right">
+          <span id="visibleCount">0 張</span>
+        </div>
+      </div>
+
+      <section class="grid-container" id="gridContainer">
+        <div class="icon-grid" id="iconGrid"></div>
+        <div class="empty-state" id="emptyState" hidden>沒有符合條件的 JPG 圖檔</div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 燈箱放大 -->
+  <div class="modal-backdrop" id="lightbox" hidden>
+    <div class="lightbox-dialog">
+      <button class="lightbox-close" id="lbClose" title="關閉 (Esc)">&times;</button>
+      <div class="lightbox-img-wrap">
+        <img id="lbImg" src="" alt="">
+      </div>
+      <div class="lightbox-footer">
+        <div class="lb-meta">
+          <div class="lb-title" id="lbTitle"></div>
+          <div class="lb-info" id="lbInfo"></div>
+        </div>
+        <div class="lb-actions">
+          <a class="btn btn-outline" id="lbDownloadOne" download="" href="#">下載此張</a>
+          <button class="btn btn-primary" id="lbToggleSelect"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 勾選項目與數量／人名／出貨日期確認視窗 -->
+  <div class="modal-backdrop" id="orderModal" hidden>
+    <div class="order-dialog">
+      <div class="order-header">
+        <div>
+          <h2>確認勾選項目與數量</h2>
+          <div class="order-sub" id="orderSummaryText">共 0 項</div>
+        </div>
+        <button class="order-close" id="orderClose" title="返回圖庫">&times;</button>
+      </div>
+
+      <div class="order-body" id="orderFormWrap">
+        <div class="order-items-list" id="orderItemsList"></div>
+
+        <form class="order-fields" id="orderForm">
+          <div class="field-row">
+            <label for="customerName">人名 <span class="req">*</span></label>
+            <input type="text" id="customerName" required placeholder="請輸入您的大名">
+          </div>
+          <div class="field-row">
+            <label for="shipDate">出貨日期 <span class="req">*</span></label>
+            <input type="date" id="shipDate" required>
+          </div>
+          <div class="order-error" id="orderError" hidden></div>
+          <div class="order-footer">
+            <button type="button" class="btn btn-outline" id="orderBackBtn">返回繼續挑選</button>
+            <button type="submit" class="btn btn-primary" id="submitOrderBtn">完成送出</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="order-success" id="orderSuccess" hidden>
+        <div class="success-icon">✓</div>
+        <h3>已送出成功</h3>
+        <p id="orderSuccessInfo"></p>
+        <button type="button" class="btn btn-primary" id="orderDoneBtn">返回圖庫</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="./config.js?v=20261205c"></script>
+  <script src="./app.js?v=20261205c"></script>
+</body>
+</html>
